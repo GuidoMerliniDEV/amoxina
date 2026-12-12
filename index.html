@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amoxina e altre sospensioni — calcolatore di conversione</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #17283b; background: #f3f6f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.5; }
+    main { max-width: 1040px; padding: 28px 20px 56px; margin: auto; }
+    h1, h2, p { margin-top: 0; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.12; margin-bottom: 12px; }
+    h2 { font-size: 1.18rem; margin-bottom: 10px; }
+    .intro { max-width: 780px; color: #526579; }
+    .warning { background: #fff6e2; border: 1px solid #e8c776; border-left: 5px solid #c17a09; border-radius: 12px; padding: 16px 18px; margin: 24px 0; }
+    .warning p:last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .card { min-width: 0; background: white; border: 1px solid #dfe7ed; border-radius: 16px; padding: 22px; box-shadow: 0 6px 22px #1c34450a; }
+    .full { grid-column: 1 / -1; }
+    .eyebrow { color: #087c78; font-size: .77rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+    label { display: block; font-weight: 700; margin: 18px 0 6px; }
+    input[type="text"] { width: 100%; padding: 11px 12px; border: 1px solid #9db0bd; border-radius: 8px; color: inherit; background: #fff; font: inherit; }
+    input[type="range"] { width: 100%; accent-color: #087c78; margin: 14px 0 0; }
+    input:focus-visible { outline: 3px solid #70c4bd; outline-offset: 2px; }
+    .small { color: #526579; font-size: .9rem; }
+    .scale { display: flex; justify-content: space-between; color: #526579; font-size: .85rem; }
+    .selection { font-size: 1.75rem; font-weight: 750; color: #087c78; }
+    .selection span { font-size: .9rem; font-weight: 600; }
+    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+    .metric { padding: 14px; background: #f0f8f7; border-radius: 10px; }
+    .metric strong { display: block; font-size: 1.45rem; color: #086c69; overflow-wrap: anywhere; }
+    .metric span { font-size: .85rem; color: #425d68; }
+    .error { color: #a32727; font-weight: 650; }
+    .formula { background: #f6f8fa; border-radius: 8px; padding: 12px 14px; overflow-wrap: anywhere; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .93rem; }
+    th, td { padding: 10px; text-align: right; border-bottom: 1px solid #e8edef; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: #526579; font-weight: 650; }
+    tr.current { background: #e6f5f2; font-weight: 700; }
+    .comparison { margin-top: 14px; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 14px; }
+    .check { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; }
+    .check input { flex: none; margin-top: .35em; }
+    [hidden] { display: none !important; }
+    @media (max-width: 680px) { .grid { grid-template-columns: minmax(0, 1fr); } .full { grid-column: auto; } main { padding: 20px 14px 40px; } .card { padding: 18px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Strumento di sola conversione</div>
+  <h1>Facciamo chiarezza sui numeri.</h1>
+  <p class="intro">Un aiuto per confrontare i calcoli di <strong>Amoxina</strong> e di altre sospensioni orali, mantenendo fisso il peso. I dati restano sul dispositivo: la pagina funziona anche offline.</p>
+
+  <aside class="warning" aria-label="Avvertenza importante">
+    <p><strong>È una conversione matematica, non una prescrizione.</strong> Usa solo la dose prescritta per il bambino, verificando che sia in <strong>mg/kg al giorno</strong>, non per singola dose. La barra e la tabella non indicano dosi consigliate.</p>
+    <p>Controlla medicinale, principio attivo e concentrazione della sospensione preparata. Il calcolo divide la quantità giornaliera in somministrazioni uguali: non è adatto a schemi diversi o formulazioni con più principi attivi. Non considera limiti massimi o condizioni cliniche. Prima di modificare o arrotondare una dose, confrontati con pediatra o farmacista.</p>
+  </aside>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="input-title">
+      <div class="eyebrow">1 · Dati</div>
+      <h2 id="input-title">Medicinale e peso</h2>
+      <label for="medicine">Nome del medicinale</label>
+      <input id="medicine" type="text" value="Amoxina" maxlength="100" autocomplete="off" aria-describedby="medicine-help">
+      <p class="small" id="medicine-help">Il nome è solo un'etichetta: non identifica automaticamente principio attivo o concentrazione.</p>
+      <div class="fields">
+        <div>
+          <label for="strength-mg">Principio attivo (mg)</label>
+          <input id="strength-mg" type="text" inputmode="decimal" value="250" autocomplete="off">
+        </div>
+        <div>
+          <label for="strength-ml">In volume (mL)</label>
+          <input id="strength-ml" type="text" inputmode="decimal" value="5" autocomplete="off">
+        </div>
+      </div>
+      <p class="small">Inserisci la concentrazione della sospensione preparata: per esempio, 250 mg in 5 mL. Non usare il contenuto totale del flacone.</p>
+      <p class="error" id="strength-error" role="alert" hidden>Inserisci entrambi i valori della concentrazione: numeri maggiori di zero fino a 100.000, con al massimo 4 decimali.</p>
+      <label class="check" for="confirmed"><input id="confirmed" type="checkbox"> Ho verificato nome, principio attivo e concentrazione sulla confezione della sospensione preparata.</label>
+      <label for="weight">Peso del bambino (kg)</label>
+      <input id="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="Es. 15" aria-describedby="weight-help weight-error">
+      <p class="small" id="weight-help">Inserisci il peso attuale, anche con la virgola, fino a 4 decimali.</p>
+      <p class="error" id="weight-error" role="alert" hidden>Inserisci un peso maggiore di zero e non superiore a 300 kg, con al massimo 4 decimali.</p>
+      <label for="doses">Somministrazioni uguali al giorno</label>
+      <input id="doses" type="text" inputmode="numeric" value="2" autocomplete="off" aria-describedby="doses-help doses-error">
+      <p class="small" id="doses-help">Inserisci il numero indicato nella prescrizione. Il calcolo non determina gli orari.</p>
+      <p class="error" id="doses-error" role="alert" hidden>Inserisci un numero intero da 1 a 12.</p>
+
+      <h2>Intervallo di confronto</h2>
+      <p class="small">Imposta minimo, massimo e passo in mg/kg al giorno. I valori iniziali sono solo l'intervallo richiesto per Amoxina, non indicazioni per altri medicinali.</p>
+      <div class="fields">
+        <div><label for="minimum">Minimo</label><input id="minimum" type="text" inputmode="decimal" value="40"></div>
+        <div><label for="maximum">Massimo</label><input id="maximum" type="text" inputmode="decimal" value="90"></div>
+        <div><label for="step">Passo</label><input id="step" type="text" inputmode="decimal" value="5"></div>
+      </div>
+      <p id="range-error" class="error" role="alert" hidden>Inserisci valori maggiori di zero fino a 100.000, con al massimo 4 decimali. Il massimo deve essere raggiungibile dal minimo con il passo scelto: sono consentiti fino a 200 valori.</p>
+
+      <label for="dose">Valore da confrontare (mg/kg al giorno)</label>
+      <div class="selection"><output id="dose-value" for="dose">40</output> <span>mg/kg al giorno</span></div>
+      <input id="dose" type="range" min="0" max="10" step="1" value="0" aria-describedby="dose-help">
+      <div class="scale" aria-hidden="true"><span id="scale-min">40</span><span id="scale-max">90</span></div>
+      <p class="small" id="dose-help">La selezione è solo un'ipotesi di confronto e non indica un valore adatto o sicuro.</p>
+    </section>
+
+    <section class="card" aria-labelledby="result-title">
+      <div class="eyebrow">2 · Risultato matematico</div>
+      <h2 id="result-title">Dal peso ai millilitri</h2>
+      <p id="empty">Inserisci dati validi e conferma la concentrazione per visualizzare il calcolo.</p>
+      <div id="results" hidden aria-live="polite">
+        <div class="result-grid">
+          <div class="metric"><strong id="daily-mg"></strong><span>mg al giorno</span></div>
+          <div class="metric"><strong id="daily-ml"></strong><span>mL al giorno</span></div>
+          <div class="metric"><strong id="per-dose-ml"></strong><span>mL per somministrazione uguale*</span></div>
+        </div>
+        <p class="small" id="schedule-note"></p>
+        <div class="formula" id="formula"></div>
+        <p class="small">Il simbolo ≈ indica un valore arrotondato per la visualizzazione (massimo 4 decimali); i calcoli usano i valori non arrotondati. Non è una dose misurabile o approvata: non arrotondare autonomamente per somministrare.</p>
+      </div>
+    </section>
+
+    <section class="card full" aria-labelledby="table-title">
+      <div class="eyebrow">3 · Confronto</div>
+      <h2 id="table-title">Come cambia al variare dei mg/kg</h2>
+      <p class="small">A parità di peso e concentrazione. La riga evidenziata corrisponde al valore sulla barra; la tabella è un confronto matematico, non un elenco di dosi raccomandate.</p>
+      <p id="table-empty">Inserisci dati validi e conferma la concentrazione per vedere la tabella.</p>
+      <div id="table-container" class="table-wrap" hidden>
+        <table>
+          <thead><tr><th scope="col">mg/kg al giorno</th><th scope="col">mg al giorno</th><th scope="col">mL al giorno</th><th scope="col">mL per somministrazione*</th></tr></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card full" aria-labelledby="comparison-title">
+      <div class="eyebrow">4 · Verifica di un'ipotesi</div>
+      <h2 id="comparison-title">Confronta una quantità diversa</h2>
+      <p class="small">Per discutere una quantità misurabile con il pediatra o il farmacista, inserisci qui i mL ipotetici <strong>per ciascuna</strong> delle somministrazioni uguali impostate sopra. Non è un suggerimento a cambiare la dose.</p>
+      <label for="alternative">mL ipotetici per somministrazione</label>
+      <input id="alternative" type="text" inputmode="decimal" autocomplete="off" placeholder="Facoltativo" aria-describedby="alternative-error">
+      <p id="alternative-error" class="error" role="alert" hidden>Inserisci un valore maggiore di zero e non superiore a 10.000 mL, con al massimo 4 decimali.</p>
+      <p id="comparison" class="comparison" aria-live="polite" hidden></p>
+    </section>
+  </div>
+</main>
+<script>
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const medicine = byId("medicine");
+  const strengthMg = byId("strength-mg");
+  const strengthMl = byId("strength-ml");
+  const confirmed = byId("confirmed");
+  const weight = byId("weight");
+  const doses = byId("doses");
+  const minimum = byId("minimum");
+  const maximum = byId("maximum");
+  const step = byId("step");
+  const dose = byId("dose");
+  const alternative = byId("alternative");
+  const formatter = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 4 });
+
+  function numberFromInput(value, maximum) {
+    const text = value.trim();
+    if (!/^(?:\d+(?:[.,]\d{0,4})?|[.,]\d{1,4})$/.test(text)) return null;
+    const number = Number(text.replace(",", "."));
+    return Number.isFinite(number) && number > 0 && number <= maximum ? number : null;
+  }
+
+  function rangeFromInputs() {
+    const min = numberFromInput(minimum.value, 100000);
+    const max = numberFromInput(maximum.value, 100000);
+    const increment = numberFromInput(step.value, 100000);
+    if (min === null || max === null || increment === null) return null;
+    const start = Math.round(min * 10000);
+    const end = Math.round(max * 10000);
+    const interval = Math.round(increment * 10000);
+    const distance = end - start;
+    if (distance < 0 || distance % interval !== 0 || distance / interval > 199) return null;
+    return { start, interval, count: distance / interval + 1 };
+  }
+
+  function format(number) {
+    const rounded = Math.round(number * 10000) / 10000;
+    const approximate = (rounded === 0 && number !== 0) ||
+      Math.abs(number - rounded) > Number.EPSILON * 8 * Math.max(1, Math.abs(number));
+    return (approximate ? "≈ " : "") + formatter.format(number);
+  }
+
+  function update() {
+    const kg = numberFromInput(weight.value, 300);
+    const mg = numberFromInput(strengthMg.value, 100000);
+    const ml = numberFromInput(strengthMl.value, 100000);
+    const count = /^\d+$/.test(doses.value.trim()) ? Number(doses.value.trim()) : 0;
+    const validCount = Number.isInteger(count) && count >= 1 && count <= 12;
+    const range = rangeFromInputs();
+    const alt = numberFromInput(alternative.value, 10000);
+    byId("weight-error").hidden = !weight.value.trim() || kg !== null;
+    byId("strength-error").hidden = mg !== null && ml !== null;
+    byId("doses-error").hidden = validCount;
+    byId("range-error").hidden = range !== null;
+    byId("alternative-error").hidden = !alternative.value.trim() || alt !== null;
+    dose.disabled = range === null || range.count === 1;
+    if (range !== null) {
+      dose.max = range.count - 1;
+      byId("scale-min").textContent = format(range.start / 10000);
+      byId("scale-max").textContent = format((range.start + (range.count - 1) * range.interval) / 10000);
+      byId("dose-value").textContent = format((range.start + Number(dose.value) * range.interval) / 10000);
+      dose.setAttribute("aria-valuetext", `${byId("dose-value").textContent} mg/kg al giorno`);
+    } else {
+      byId("dose-value").textContent = "—";
+      byId("scale-min").textContent = "—";
+      byId("scale-max").textContent = "—";
+      dose.removeAttribute("aria-valuetext");
+    }
+
+    const ready = medicine.value.trim() !== "" && confirmed.checked &&
+      kg !== null && mg !== null && ml !== null && validCount && range !== null;
+    byId("empty").hidden = ready;
+    byId("results").hidden = !ready;
+    byId("table-empty").hidden = ready;
+    byId("table-container").hidden = !ready;
+    byId("comparison").hidden = !ready || alt === null;
+    if (!ready) return;
+
+    const rate = (range.start + Number(dose.value) * range.interval) / 10000;
+    const concentration = mg / ml;
+    const dailyMg = kg * rate;
+    const dailyMl = dailyMg / concentration;
+    const perDose = dailyMl / count;
+    byId("daily-mg").textContent = format(dailyMg);
+    byId("daily-ml").textContent = format(dailyMl);
+    byId("per-dose-ml").textContent = format(perDose);
+    byId("schedule-note").textContent = count === 2
+      ? `* Se la prescrizione prevede due dosi uguali al mattino e alla sera: ${format(perDose)} mL al mattino e ${format(perDose)} mL alla sera. Verifica gli orari prescritti.`
+      : `* Quantità per somministrazione, considerando ${count} somministrazioni uguali al giorno. Segui gli orari prescritti.`;
+    byId("formula").textContent =
+      `${medicine.value.trim()}: ${format(mg)} mg ÷ ${format(ml)} mL = ${format(concentration)} mg/mL. ` +
+      `${format(kg)} kg × ${format(rate)} mg/kg/giorno = ${format(dailyMg)} mg/giorno. ` +
+      `${format(dailyMg)} mg ÷ ${format(concentration)} mg/mL = ${format(dailyMl)} mL/giorno. ` +
+      `${format(dailyMl)} mL ÷ ${count} = ${format(perDose)} mL per somministrazione.`;
+
+    const body = byId("table-body");
+    body.replaceChildren();
+    for (let index = 0; index < range.count; index++) {
+      const value = (range.start + index * range.interval) / 10000;
+      const rowMg = kg * value;
+      const rowMl = rowMg / concentration;
+      const row = document.createElement("tr");
+      if (index === Number(dose.value)) row.className = "current";
+      for (const cellValue of [value, rowMg, rowMl, rowMl / count]) {
+        const cell = document.createElement("td");
+        cell.textContent = format(cellValue);
+        row.appendChild(cell);
+      }
+      body.appendChild(row);
+    }
+
+    if (alt !== null) {
+      const altMl = alt * count;
+      const altMg = altMl * concentration;
+      const difference = altMg - dailyMg;
+      const direction = difference < 0 ? "in meno" : difference > 0 ? "in più" : "di differenza";
+      byId("comparison").textContent =
+        `${format(alt)} mL × ${count} = ${format(altMl)} mL/giorno, cioè ${format(altMg)} mg/giorno ` +
+        `(${format(altMg / kg)} mg/kg/giorno): ${format(Math.abs(difference))} mg/giorno ${direction} ` +
+        `rispetto al valore selezionato. Non modificare la dose senza conferma del pediatra o del farmacista.`;
+    }
+  }
+  for (const input of [medicine, strengthMg, strengthMl]) {
+    input.addEventListener("input", () => { confirmed.checked = false; });
+  }
+  for (const input of [medicine, strengthMg, strengthMl, confirmed, weight, doses, minimum, maximum, step, dose, alternative]) {
+    input.addEventListener("input", update);
+  }
+  update();
+</script>
+</body>
+</html>
