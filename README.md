@@ -22,6 +22,8 @@ La pagina non prescrive medicinali, non identifica un prodotto dal nome, non ver
 2. La pagina contiene HTML, CSS e JavaScript: non servono installazioni, server, account o connessione per usarla come file locale.
 3. La disposizione si adatta anche a schermi piccoli. Su telefono è possibile dover scorrere orizzontalmente la tabella.
 
+Su GitHub il file viene mostrato come codice: per usare il calcolatore, scaricarlo e aprirlo nel browser, oppure pubblicarlo come sito statico.
+
 Se JavaScript è disattivato, i calcoli non funzionano. I dati non vengono salvati: ricaricando la pagina si riparte dai valori iniziali e il peso va inserito di nuovo.
 
 ## Come usare la pagina
